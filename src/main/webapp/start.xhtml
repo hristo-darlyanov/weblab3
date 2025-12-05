@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Start Page</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <div class="page-wrapper">
+        <div class="container">
+            <h:form id="startForm">
+                <div class="card start-card">
+                    <div class="card-header">
+                        <div class="card-subtitle">
+                            Лабораторная работа №3
+                        </div>
+                    </div>
+
+                    <div class="info-block">
+                        <div>
+                            <span class="info-label">ФИО: </span>
+                            <span class="info-value">Дърлянов Христо Христов</span>
+                        </div>
+                        <div>
+                            <span class="info-label">Группа: </span>
+                            <span class="info-value">P3219</span>
+                        </div>
+                        <div>
+                            <span class="info-label">Вариант: </span>
+                            <span class="info-value">9383</span>
+                        </div>
+                    </div>
+
+                    <h3>Текущее время</h3>
+                    <h:panelGroup id="clockPanel">
+                <span class="clock">
+                    #{startPageBean.currentTime}
+                </span>
+                    </h:panelGroup>
+
+                    <p:poll interval="8"
+                            listener="#{startPageBean.refresh}"
+                            update="clockPanel"/>
+
+                    <div style="margin-top:20px;">
+                        <h:commandButton value="Перейти к приложению"
+                                         styleClass="btn"
+                                         action="#{startPageBean.goToMain}"/>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+</html>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Main Page</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+    <h:outputScript library="javax.faces" name="jsf.js"/>
+    <script type="text/javascript" src="#{request.contextPath}/resources/scripts/area.js"></script>
+</h:head>
+<h:body>
+
+    <header class="site-header shadowbox">
+        <h1 class="title">Проверка попадания точки в область</h1>
+    </header>
+
+    <div class="page-wrapper">
+        <main class="container">
+            <h:form id="mainForm">
+
+                <section class="section shadowbox" id="section-input">
+                    <h2>Ввод данных</h2>
+
+                    <div id="data-form">
+                        <fieldset id="xs">
+                            <legend>Выберите X:</legend>
+                            <h:selectOneRadio id="x" value="#{areaCheckBean.x}">
+                                <f:selectItem itemValue="-3" itemLabel="-3"/>
+                                <f:selectItem itemValue="-2" itemLabel="-2"/>
+                                <f:selectItem itemValue="-1" itemLabel="-1"/>
+                                <f:selectItem itemValue="0"  itemLabel="0"/>
+                                <f:selectItem itemValue="1"  itemLabel="1"/>
+                                <f:selectItem itemValue="2"  itemLabel="2"/>
+                                <f:selectItem itemValue="3"  itemLabel="3"/>
+                                <f:selectItem itemValue="4"  itemLabel="4"/>
+                                <f:selectItem itemValue="5"  itemLabel="5"/>
+                            </h:selectOneRadio>
+                        </fieldset>
+
+                        <label for="mainForm:y">Введите Y:</label>
+                        <h:inputText id="y" value="#{areaCheckBean.y}" placeholder="-5 … 5">
+                            <f:validator validatorId="yValidator"/>
+                        </h:inputText>
+                        <h:message for="y" styleClass="message-error"/>
+
+
+                        <label for="mainForm:r">Выберите R:</label>
+                        <div id="r-wrap">
+                            <h:selectOneMenu id="r" value="#{areaCheckBean.r}" onchange="drawAll()">
+                                <f:selectItem itemValue="1" itemLabel="1"/>
+                                <f:selectItem itemValue="1.5" itemLabel="1.5"/>
+                                <f:selectItem itemValue="2" itemLabel="2"/>
+                                <f:selectItem itemValue="2.5" itemLabel="2.5"/>
+                                <f:selectItem itemValue="3" itemLabel="3"/>
+                                <f:validator validatorId="rValidator"/>
+                            </h:selectOneMenu>
+                            <h:message for="r" styleClass="message-error"/>
+                        </div>
+
+
+                        <button type="button" class="btn-submit"
+                                onclick="document.getElementById('mainForm:checkButton').click()">
+                            Отправить
+                        </button>
+
+
+                        <h:commandButton id="checkButton"
+                                         style="display:none"
+                                         value="Проверить"
+                                         action="#{areaCheckBean.submit}">
+                            <f:ajax execute="@form" render="resultsTable" onevent="onAjaxEvent"/>
+                        </h:commandButton>
+                    </div>
+                </section>
+
+
+                <section class="section shadowbox" id="section-graph">
+                    <h2>График области</h2>
+
+                    <div id="graph-wrap">
+                        <h:panelGroup id="graphPanel">
+                            <canvas id="area" width="520" height="320">
+                                Ваш браузер не поддерживает canvas.
+                            </canvas>
+                        </h:panelGroup>
+                    </div>
+
+
+                    <h:inputHidden id="hiddenX" value="#{areaCheckBean.clickX}"/>
+                    <h:inputHidden id="hiddenY" value="#{areaCheckBean.clickY}"/>
+
+                    <h:commandButton id="hiddenSubmit"
+                                     style="display:none"
+                                     action="#{areaCheckBean.submitFromClick}">
+                        <f:ajax execute="@form" render="resultsTable" onevent="onAjaxEvent"/>
+                    </h:commandButton>
+                </section>
+
+                <section class="section shadowbox" id="section-results">
+                    <h2>Результаты</h2>
+
+                    <div class="table-wrapper">
+                        <h:dataTable id="resultsTable"
+                                     value="#{resultsBean.results}"
+                                     var="res"
+                                     styleClass="results-table">
+                            <h:column>
+                                <f:facet name="header">X</f:facet>
+                                #{res.x}
+                            </h:column>
+                            <h:column>
+                                <f:facet name="header">Y</f:facet>
+                                #{res.y}
+                            </h:column>
+                            <h:column>
+                                <f:facet name="header">R</f:facet>
+                                #{res.r}
+                            </h:column>
+                            <h:column>
+                                <f:facet name="header">Попадание</f:facet>
+                                <h:outputText value="#{res.hit ? 'Да' : 'Нет'}"/>
+                            </h:column>
+                            <h:column>
+                                <f:facet name="header">Время (мс)</f:facet>
+                                #{res.executionTimeMs}
+                            </h:column>
+                            <h:column>
+                                <f:facet name="header">Момент</f:facet>
+                                #{res.timestamp}
+                            </h:column>
+                        </h:dataTable>
+                    </div>
+
+                    <div style="margin-top:10px;color:#fff">
+                        Всего записей:
+                        <strong>
+                            #{resultsBean.results != null ? resultsBean.results.size() : 0}
+                        </strong>
+                    </div>
+                </section>
+
+                <div class="footer-back">
+                    <h:commandButton value="Назад на стартовую"
+                                     styleClass="btn-submit"
+                                     action="start"/>
+                </div>
+
+            </h:form>
+        </main>
+    </div>
+</h:body>
+</html>

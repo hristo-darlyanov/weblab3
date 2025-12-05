@@ -1,0 +1,250 @@
+/* ===== Global ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #1c1c1c;
+    font-family: Arial, sans-serif;
+    color: #fff;
+}
+
+/* ===== Shadow / card look ===== */
+
+.shadowbox {
+    box-shadow: #000 0 0 8px;
+}
+
+/* ===== Layout: center a fixed-width column ===== */
+
+/* Outer wrapper just centers the "column" */
+.page-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* This is the main column whose width is based on the page */
+.container {
+    width: 100%;
+    max-width: 1100px;   /* control how wide cards can get */
+    padding: 3%;
+}
+
+/* Everything that looks like a block/card should take full column width */
+.card,
+.section,
+.site-header {
+    background: #0c0c0c;
+    border-radius: 10px;
+    border: 2px solid #444;
+    padding: 3%;
+    width: 80%;
+    margin: 20px auto;
+}
+
+/* Start card can be customized separately if you want */
+.start-card {
+    /* inherits from .card for now */
+}
+
+/* Header-like card text styling (used on main page header and can be reused) */
+
+.site-header {
+    color: red;
+    font-family: fantasy;
+}
+
+.site-header .title {
+    color: #fff;
+    margin-bottom: 3%;
+}
+
+/* ===== Start page specific ===== */
+
+.info-block {
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #fff;
+}
+
+.info-label {
+    font-weight: bold;
+}
+
+.clock {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* ===== Sections on MAIN page ===== */
+
+.section h2 {
+    margin-bottom: 3%;
+    text-align: center;
+    color: #fff;
+}
+
+/* You can still tweak individual sections if needed later */
+#section-input {
+    width: 50%;
+}
+#section-graph {
+    width: 50%;
+}
+#section-results {
+
+}
+
+/* ===== Form styling (for main page) ===== */
+
+#data-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    color: #fff;
+}
+
+#data-form fieldset {
+    border: 3px solid #444;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+/* X radio group */
+
+#xs {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* JSF renders radios inside a table; make them look like buttons */
+#xs table {
+    border-spacing: 6px 4px;
+}
+
+#xs input[type="radio"] {
+    background: #2f2f2f;
+    border: 2px solid #444;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+/* Labels & text inputs */
+
+#data-form label {
+    margin-top: 5%;
+    font-weight: bold;
+}
+
+#data-form input[type="text"],
+#data-form select {
+    background: #2f2f2f;
+    border: 2px solid #444;
+    border-radius: 5px;
+    color: #fff;
+    padding: 6px;
+}
+
+/* R wrapper */
+
+#r-wrap {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Validation message */
+
+.message-error {
+    color: #ff6961;
+    font-size: 12px;
+}
+
+/* ===== Buttons ===== */
+
+.btn-submit,
+.btn,
+.btn-secondary {
+    background: #4CAF50;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    padding: 10px 16px;
+    font-size: 18px;
+    box-shadow: #3b3b3b 0 0 8px;
+}
+
+.btn-secondary {
+    background: #444;
+}
+
+.btn-submit:first-letter,
+.btn:first-letter,
+.btn-secondary:first-letter {
+    color: red;
+}
+
+/* ===== Graph ===== */
+
+#graph-wrap,
+.graph-wrapper {
+    background: #2f2f2f;
+    border: 2px solid #444;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: #3b3b3b 0 0 8px;
+}
+
+canvas#area {
+    background: #1c1c1c;
+}
+
+/* ===== Results table ===== */
+
+.table-wrapper {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #fff;
+}
+
+.results-table th,
+.results-table td {
+    border: 1px solid #444;
+    padding: 8px;
+    text-align: center;
+}
+
+.results-table th {
+    background: #111;
+}
+
+/* ===== Back button footer ===== */
+
+.footer-back {
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 900px) {
+    .container {
+        padding: 4%;
+    }
+}

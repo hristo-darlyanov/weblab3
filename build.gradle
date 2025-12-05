@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group = 'hristo.bg'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Java EE API (JSF, JPA, CDI, etc.) provided by WildFly 26
+    providedCompile 'javax:javaee-api:8.0.1'
+
+    // PostgreSQL JDBC driver
+    implementation 'org.postgresql:postgresql:42.7.4'
+
+    // PrimeFaces for UI widgets
+    implementation 'org.primefaces:primefaces:8.0'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+war {
+    archiveFileName = 'labwork3.war'
+}
